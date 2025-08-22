@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Spisak članova</title>
+    <link rel="stylesheet" th:href="@{/css/stilovi.css}" />
+</head>
+<body>
+<div class="container">
+    <h1>Članovi</h1>
+
+    <a th:href="@{/clanovi/dodaj}" class="btn-add">Dodaj člana</a>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID</th><th>Ime</th><th>Prezime</th>
+            <th>Email</th><th>Telefon</th>
+            <th>Datum učlanjenja</th><th>Akcije</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${clanovi}">
+            <td th:text="${c.id}">1</td>
+            <td th:text="${c.ime}">Ime</td>
+            <td th:text="${c.prezime}">Prezime</td>
+            <td th:text="${c.email}">Email</td>
+            <td th:text="${c.telefon}">Telefon</td>
+            <td th:text="${c.datumUclanjenja}">2023-01-15</td>
+            <td>
+
+                <a th:href="@{/clanovi/izmeni/{id}(id=${c.id})}"
+                   class="btn-edit">Izmeni</a>
+
+                <a th:href="@{/clanovi/obrisi/{id}(id=${c.id})}"
+                   class="btn-delete">Obriši</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

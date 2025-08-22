@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Dodaj izdavača</title>
+    <link rel="stylesheet" th:href="@{/css/stilovi.css}"/>
+</head>
+<body>
+<div class="container">
+    <h1>Dodaj izdavača</h1>
+    <form th:action="@{/izdavaci/sacuvaj}"
+          th:object="${izdavac}" method="post">
+        <div class="form-group">
+            <label>Naziv:</label>
+            <input type="text" th:field="*{naziv}" placeholder="Unesite naziv" required/>
+        </div>
+        <div class="form-group">
+            <label>Adresa:</label>
+            <input type="text" th:field="*{adresa}" placeholder="Unesite adresu" required/>
+        </div>
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" th:field="*{email}" placeholder="Unesite email" required/>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-save">Sačuvaj</button>
+            <a th:href="@{/izdavaci}" class="btn-delete">Odustani</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Izmeni knjigu</title>
+    <link rel="stylesheet" th:href="@{/css/stilovi.css}"/>
+</head>
+<body>
+<div class="container">
+    <h1>Izmeni knjigu</h1>
+    <form th:action="@{/knjige/azuriraj/{id}(id=${knjiga.id})}"
+          th:object="${knjiga}" method="post">
+        <div class="form-group">
+            <label>Naslov:</label>
+            <input type="text" th:field="*{naslov}" required/>
+        </div>
+        <div class="form-group">
+            <label>ISBN:</label>
+            <input type="text" th:field="*{isbn}" required/>
+        </div>
+        <div class="form-group">
+            <label>Datum izdavanja:</label>
+            <input type="date" th:field="*{datumIzdavanja}" required/>
+        </div>
+        <div class="form-group">
+            <label>Autor:</label>
+            <select th:field="*{autor.id}">
+                <option th:each="a : ${autori}"
+                        th:value="${a.id}"
+                        th:text="${a.ime + ' ' + a.prezime}">
+                </option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Izdavač:</label>
+            <select th:field="*{izdavac.id}">
+                <option th:each="i : ${izdavaci}"
+                        th:value="${i.id}"
+                        th:text="${i.naziv}">
+                </option>
+            </select>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-save">Sačuvaj</button>
+            <a th:href="@{/knjige}" class="btn-delete">Odustani</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

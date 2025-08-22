@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Spisak izdavača</title>
+    <link rel="stylesheet" th:href="@{/css/stilovi.css}"/>
+</head>
+<body>
+<div class="container">
+    <h1>Izdavači</h1>
+    <a th:href="@{/izdavaci/dodaj}" class="btn-add">Dodaj izdavača</a>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Naziv</th>
+            <th>Adresa</th>
+            <th>Email</th>
+            <th>Akcije</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="i : ${izdavaci}">
+            <td th:text="${i.id}">1</td>
+            <td th:text="${i.naziv}">Naziv</td>
+            <td th:text="${i.adresa}">Adresa</td>
+            <td th:text="${i.email}">Email</td>
+            <td>
+                <a th:href="@{/izdavaci/izmeni/{id}(id=${i.id})}"
+                   class="btn-edit">Izmeni</a>
+                <a th:href="@{/izdavaci/obrisi/{id}(id=${i.id})}"
+                   class="btn-delete">Obriši</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Izmeni člana</title>
+    <link rel="stylesheet" th:href="@{/css/stilovi.css}" />
+</head>
+<body>
+<div class="container">
+    <h1>Izmeni člana</h1>
+
+    <form th:action="@{/clanovi/azuriraj/{id}(id=${clan.id})}"
+          th:object="${clan}" method="post">
+        <div class="form-group">
+            <label>Ime:</label>
+            <input type="text" th:field="*{ime}"/>
+        </div>
+        <div class="form-group">
+            <label>Prezime:</label>
+            <input type="text" th:field="*{prezime}"/>
+        </div>
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" th:field="*{email}"/>
+        </div>
+        <div class="form-group">
+            <label>Telefon:</label>
+            <input type="text" th:field="*{telefon}"/>
+        </div>
+        <div class="form-group">
+            <label>Datum učlanjenja:</label>
+            <input type="date" th:field="*{datumUclanjenja}"/>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-save">Sačuvaj</button>
+
+            <a th:href="@{/clanovi}" class="btn-delete">Odustani</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

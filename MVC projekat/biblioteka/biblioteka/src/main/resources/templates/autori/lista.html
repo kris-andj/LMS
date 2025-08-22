@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Autori</title>
+  <link rel="stylesheet" th:href="@{/css/stilovi.css}"/>
+</head>
+<body>
+<div class="container">
+  <h1>Autori</h1>
+  <a th:href="@{/autori/dodaj}" class="btn-add">Dodaj autora</a>
+  <table class="data-table">
+    <thead>
+    <tr><th>ID</th><th>Ime</th><th>Prezime</th><th>Nat.</th><th>Akcije</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="a : ${autori}">
+      <td th:text="${a.id}">1</td>
+      <td th:text="${a.ime}">Ime</td>
+      <td th:text="${a.prezime}">Prezime</td>
+      <td th:text="${a.nacionalnost}">Nacionalnost</td>
+      <td>
+        <a th:href="@{/autori/izmeni/{id}(id=${a.id})}" class="btn-edit">Izmeni</a>
+        <a th:href="@{/autori/obrisi/{id}(id=${a.id})}" class="btn-delete">Obriši</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
